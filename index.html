@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>González & Meraz Abogados — Guadalajara, Jalisco</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; color: #1a2233; background: #fff; }
+
+    /* ── Header ── */
+    header {
+      background: #1a2e4a;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { color: #fff; font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .logo span { color: #7eafd4; }
+    nav a {
+      color: #c8d8e8;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #fff; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #1a2e4a 60%, #2563a8 100%);
+      color: #fff;
+      padding: 100px 40px 80px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 36px; font-weight: 700; margin-bottom: 16px; line-height: 1.3; }
+    .hero p { font-size: 16px; color: #b8cfe4; max-width: 600px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn {
+      display: inline-block;
+      background: #2563a8;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 2px solid #4a8fd4;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #1a4a7a; }
+
+    /* ── Secciones ── */
+    section { padding: 72px 40px; }
+    section:nth-child(even) { background: #f4f7fb; }
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a2e4a;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      text-align: center;
+      color: #5a7090;
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: #2563a8;
+      margin: 12px auto 20px;
+      border-radius: 2px;
+    }
+
+    /* ── Firma ── */
+    .firma-text {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #3a4a5c;
+    }
+    .socios {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .socio {
+      background: #fff;
+      border: 1px solid #d0daea;
+      border-radius: 10px;
+      padding: 28px 32px;
+      text-align: center;
+      min-width: 220px;
+    }
+    .socio-inicial {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #1a2e4a;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .socio h3 { font-size: 14px; font-weight: 700; color: #1a2e4a; margin-bottom: 4px; }
+    .socio p { font-size: 12px; color: #5a7090; }
+
+    /* ── Áreas ── */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .area-card {
+      background: #fff;
+      border: 1px solid #d0daea;
+      border-top: 4px solid #2563a8;
+      border-radius: 8px;
+      padding: 32px 28px;
+    }
+    .area-icon { font-size: 32px; margin-bottom: 16px; }
+    .area-card h3 { font-size: 16px; font-weight: 700; color: #1a2e4a; margin-bottom: 10px; }
+    .area-card p { font-size: 13px; color: #5a7090; line-height: 1.7; }
+
+    /* ── Justicia Alternativa ── */
+    .ja-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #1a2e4a;
+      color: #fff;
+      border-radius: 10px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .ja-box h3 { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+    .ja-box p { font-size: 14px; color: #b8cfe4; line-height: 1.8; margin-bottom: 28px; }
+    .ja-items {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .ja-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #dce8f5;
+    }
+
+    /* ── Contacto ── */
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .contacto-info h3 { font-size: 18px; font-weight: 700; color: #1a2e4a; margin-bottom: 20px; }
+    .contacto-dato {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .contacto-dato-icon {
+      width: 36px;
+      height: 36px;
+      background: #eef3fa;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .contacto-dato-texto p { font-size: 11px; color: #7090aa; margin-bottom: 2px; }
+    .contacto-dato-texto a, .contacto-dato-texto span { font-size: 14px; color: #1a2e4a; text-decoration: none; font-weight: 500; }
+    .mapa {
+      background: #eef3fa;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mapa iframe { width: 100%; height: 100%; min-height: 280px; border: none; }
+
+    /* ── Footer ── */
+    footer {
+      background: #1a2e4a;
+      color: #8eaac8;
+      text-align: center;
+      padding: 28px 40px;
+      font-size: 12px;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; gap: 12px; padding: 16px 20px; }
+      .hero { padding: 60px 20px; }
+      .hero h1 { font-size: 26px; }
+      section { padding: 48px 20px; }
+      .contacto-grid { grid-template-columns: 1fr; }
+      nav a { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">González <span>&</span> Meraz <span style="font-weight:400; font-size:14px; color:#8eaac8;">Abogados</span></div>
+  <nav>
+    <a href="#firma">Nuestra Firma</a>
+    <a href="#areas">Áreas</a>
+    <a href="#justicia">Justicia Alternativa</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <h1>Experiencia legal que<br>genera confianza</h1>
+  <p>Soluciones jurídicas que generan valor. Asesoría especializada en Derecho Corporativo, Penal y Justicia Alternativa en Guadalajara, Jalisco.</p>
+  <a href="#contacto" class="btn">Agendar Consulta</a>
+</section>
+
+<!-- Nuestra Firma -->
+<section id="firma">
+  <div class="section-title">Nuestra Firma</div>
+  <div class="divider"></div>
+  <p class="section-sub">Más de una década de experiencia al servicio de nuestros clientes</p>
+  <div class="firma-text">
+    <p>González & Meraz Abogados es un despacho jurídico con sede en Guadalajara, Jalisco, especializado en ofrecer soluciones legales integrales a personas físicas y empresas. Nos distinguimos por nuestro compromiso con la excelencia, la ética profesional y la búsqueda de resultados que generen valor real para nuestros clientes.</p>
+    <p style="margin-top:16px;">Nuestro enfoque combina el rigor técnico del litigio con métodos alternativos de solución de conflictos, brindando a cada cliente la estrategia más efectiva para su situación particular.</p>
+  </div>
+  <div class="socios">
+    <div class="socio">
+      <div class="socio-inicial">GG</div>
+      <h3>Lic. Gabriela María González Navarro</h3>
+      <p>Socia Fundadora</p>
+    </div>
+    <div class="socio">
+      <div class="socio-inicial">KM</div>
+      <h3>Lic. Kristian Meraz Contreras</h3>
+      <p>Socio Fundador</p>
+    </div>
+  </div>
+</section>
+
+<!-- Áreas -->
+<section id="areas">
+  <div class="section-title">Áreas de Especialización</div>
+  <div class="divider"></div>
+  <p class="section-sub">Asesoría jurídica especializada en las áreas que más impactan a su negocio y vida personal</p>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-icon">🏢</div>
+      <h3>Derecho Corporativo</h3>
+      <p>Constitución y estructuración de sociedades, contratos mercantiles, fusiones y adquisiciones, gobierno corporativo y asesoría legal empresarial integral.</p>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">⚖️</div>
+      <h3>Derecho Penal</h3>
+      <p>Defensa penal en todas sus etapas, representación ante autoridades ministeriales y judiciales, delitos de alto impacto y delincuencia organizada.</p>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🤝</div>
+      <h3>Justicia Alternativa</h3>
+      <p>Mediación, conciliación y arbitraje como vías eficientes para la resolución de conflictos, reduciendo tiempos y costos para todas las partes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Justicia Alternativa -->
+<section id="justicia">
+  <div class="ja-box">
+    <h3>¿Por qué elegir la Justicia Alternativa?</h3>
+    <p>Los métodos alternativos de resolución de conflictos ofrecen soluciones más rápidas, económicas y confidenciales que el litigio tradicional, preservando las relaciones entre las partes y generando acuerdos duraderos.</p>
+    <div class="ja-items">
+      <div class="ja-item">Mediación</div>
+      <div class="ja-item">Conciliación</div>
+      <div class="ja-item">Arbitraje</div>
+      <div class="ja-item">Negociación</div>
+    </div>
+    <a href="#contacto" class="btn">Consultar sin compromiso</a>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section id="contacto">
+  <div class="section-title">Contacto</div>
+  <div class="divider"></div>
+  <p class="section-sub">Estamos aquí para ayudarle. Contáctenos para una consulta inicial.</p>
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <h3>Información de contacto</h3>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon">📍</div>
+        <div class="contacto-dato-texto">
+          <p>Dirección</p>
+          <span>Calle La Rioja 2914, Oficina 23<br>Colomos Providencia, Guadalajara<br>Jalisco, México C.P. 44660</span>
+        </div>
+      </div>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon">📞</div>
+        <div class="contacto-dato-texto">
+          <p>Teléfono</p>
+          <a href="tel:+523333480721">33 3348 0721</a>
+        </div>
+      </div>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon">✉️</div>
+        <div class="contacto-dato-texto">
+          <p>Correo electrónico</p>
+          <a href="mailto:contacto@gonzalezmeraz.com">contacto@gonzalezmeraz.com</a>
+        </div>
+      </div>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon">🕐</div>
+        <div class="contacto-dato-texto">
+          <p>Horario de atención</p>
+          <span>Lunes a Viernes, 9:00 — 18:00 hrs</span>
+        </div>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.!2d-103.3888!3d20.6889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQxJzIwLjAiTiAxMDPCsDIzJzE5LjciVw!5e0!3m2!1ses!2smx!4v1"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p><strong>González & Meraz Abogados</strong> &nbsp;|&nbsp; Calle La Rioja 2914, Of. 23, Colomos Providencia, Guadalajara, Jalisco &nbsp;|&nbsp; <a href="tel:+523333480721" style="color:#7eafd4;">33 3348 0721</a></p>
+  <p style="margin-top:8px;">© 2026 González & Meraz Abogados. Todos los derechos reservados. &nbsp;|&nbsp; <a href="#" style="color:#7eafd4;">Aviso de Privacidad</a></p>
+</footer>
+
+</body>
+</html>
